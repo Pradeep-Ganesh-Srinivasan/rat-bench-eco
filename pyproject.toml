@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rat-bench-submission"
+version = "0.1.0"
+description = "RAT-BENCH-ECO: adversarial evaluation of text anonymisation over conversational transcripts."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # --- LLM attackers / anonymisers ---
+    "openai>=1.40.0",
+    "google-genai>=1.31.0",
+    "anthropic>=0.34.0",
+    # --- rule-based / DP anonymisers ---
+    "presidio-analyzer>=2.2.359",
+    "presidio-anonymizer>=2.2.359",
+    "scrubadub>=2.0.1",
+    "spacy>=3.8.0,<3.9.0",
+    # Presidio NER models, installed automatically (match spaCy 3.8.x).
+    # Both are needed: the wrapper calls spacy.load("en_core_web_sm") and then
+    # uses a default AnalyzerEngine(), which loads en_core_web_lg.
+    "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl",
+    "gensim>=4.4.0",
+    "torch>=2.2.0",
+    "transformers>=4.30.1",
+    "datasets>=4.1.1",
+    # --- metrics / NLP ---
+    "nltk>=3.9.1",
+    "sacremoses>=0.1.1",
+    "sacrebleu>=2.4.0",
+    "rouge-score>=0.1.2",
+    "levenshtein>=0.27.1",
+    # --- re-identification risk (CorrectMatch / Julia bridge) ---
+    "juliacall==0.9.30",
+    "juliapkg==0.1.22",
+    "correctmatch>=1.4.1",
+    # --- data / utils ---
+    "pandas>=2.3.2",
+    "numpy>=1.26.0",
+    "tqdm>=4.66.0",
+    "pydantic>=2.0.0",
+    "requests>=2.31.0",
+    "pyyaml>=6.0",
+    "ipywidgets>=8.1.7",
+    "ipykernel>=6.30.1",
+]
+
+# Only the importable source packages are built; the data/, results/, experiments/
+# and scripts_realistic/ directories are run by path, not installed as packages.
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pii_benchmark*", "synthetic_data_generation*"]
+namespaces = true
